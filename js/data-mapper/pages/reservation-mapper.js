@@ -230,7 +230,7 @@ class ReservationMapper extends BaseDataMapper {
 
     /**
      * Full Banner 섹션 매핑 (customFields 우선)
-     * customFields.property.images (category: property_exterior) 첫 번째 이미지 사용
+     * 숙소 설정 외경(property_exterior) 5번째 이미지, 5장이 안 되면 첫 장
      */
     mapFullBanner() {
         if (!this.isDataLoaded) return;
@@ -242,9 +242,8 @@ class ReservationMapper extends BaseDataMapper {
             return;
         }
 
-        // customFields에서 property_exterior 카테고리 이미지 가져오기
         const exteriorImages = this.getPropertyImages('property_exterior');
-        const targetImage = exteriorImages[0];
+        const targetImage = exteriorImages[4] || exteriorImages[0];
 
         // 기존 placeholder img 제거
         const existingPlaceholder = bannerElement.querySelector('.banner-placeholder-img');

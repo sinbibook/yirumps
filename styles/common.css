@@ -748,6 +748,36 @@ p,
     }
 }
 
+/* 태블릿 · 모바일 숙소 영문명 크기
+   긴 영문명(예: Yangyang Sunrise Window Ocean View Pension, 42자)도 2줄에 들어가도록
+   화면 폭에 비례해 줄인다. 기존 크기보다 커지지는 않는다.
+   - index 히어로 영문명
+   - 프롤로그 · 오시는길 · 이용안내 상단 영문명 줄: 한 줄 고정이면 잘리므로 2줄까지 허용 */
+@media (max-width: 1024px) {
+    .hero-property-name {
+        font-size: min(5.8vw, 64px);
+    }
+
+    .logo-text-line {
+        font-size: min(4.7vw, 48px);
+        white-space: normal;
+    }
+
+    .logo-text-line::after {
+        min-width: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-property-name {
+        font-size: min(5.8vw, 48px);
+    }
+
+    .logo-text-line {
+        font-size: min(4.7vw, 36px);
+    }
+}
+
 .horizontal-line {
     flex: 1;
     height: 1px;

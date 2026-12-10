@@ -138,7 +138,7 @@ class DirectionsMapper extends BaseDataMapper {
 
     /**
      * Full Banner 섹션 매핑 (customFields 우선)
-     * customFields.property.images (category: property_exterior) 첫 번째 이미지 사용
+     * 숙소 설정 외경(property_exterior) 2번째 이미지, 1장뿐이면 첫 장
      */
     mapFullBanner() {
         if (!this.isDataLoaded) return;
@@ -148,9 +148,8 @@ class DirectionsMapper extends BaseDataMapper {
 
         const isDemo = this.dataSource === 'demo-filled.json';
 
-        // customFields에서 property_exterior 카테고리 이미지 가져오기
         const exteriorImages = this.getPropertyImages('property_exterior');
-        const targetImage = exteriorImages[0];
+        const targetImage = exteriorImages[1] || exteriorImages[0];
 
         // 기존 placeholder img 제거
         const existingPlaceholder = banner.querySelector('.banner-placeholder-img');
