@@ -121,7 +121,7 @@ class MainMapper extends BaseDataMapper {
 
     /**
      * Full Banner 이미지 매핑
-     * property.images[0].exterior → [data-main-banner] 배경 이미지
+     * 숙소 설정 외경(property_exterior) 3번째 이미지, 3장이 안 되면 첫 장 → [data-main-banner] 배경 이미지
      */
     mapFullBanner() {
         if (!this.isDataLoaded) return;
@@ -133,7 +133,7 @@ class MainMapper extends BaseDataMapper {
 
         // 숙소 exterior 이미지 가져오기 (customFields 우선)
         const exteriorImages = this.getPropertyImages('property_exterior');
-        const targetImage = exteriorImages[0];
+        const targetImage = exteriorImages[2] || exteriorImages[0];
 
         // 기존 placeholder img 제거
         const existingPlaceholder = banner.querySelector('.banner-placeholder-img');

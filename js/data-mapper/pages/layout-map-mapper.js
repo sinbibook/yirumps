@@ -266,22 +266,36 @@ class LayoutMapMapper extends BaseDataMapper {
     }
 
     /**
-     * Closing 섹션 매핑 (단일 이미지 - exterior[5])
+     * 첫 번째 객실(displayOrder 순)의 1번 이미지 — interior 첫 장, 없으면 thumbnail 첫 장
+     */
+    getFirstRoomImage() {
+        const rooms = [...(this.safeGet(this.data, 'rooms') || [])]
+            .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
+        const room = rooms[0];
+        if (!room) return null;
+        return this.getRoomImages(room, 'roomtype_interior')[0]
+            || this.getRoomImages(room, 'roomtype_thumbnail')[0]
+            || null;
+    }
+
+    /**
+     * Closing 섹션 매핑 (단일 이미지)
+     * 첫 번째 객실(메뉴 순서 = displayOrder)의 1번 이미지(객실 상세 슬라이더 첫 장 = interior[0], 없으면 thumbnail[0]),
+     * 객실 사진이 없으면 숙소 설정 외경(property_exterior) 첫 장
      */
     mapClosingSection() {
         if (!this.isDataLoaded || !this.data.property) return;
 
         const propertyNameEn = this.getPropertyNameEn();
 
-        // Closing 이미지 매핑 (index 5 사용)
-        const exteriorImages = this.getPropertyImages('property_exterior');
+        const closingImage = this.getFirstRoomImage() || this.getPropertyImages('property_exterior')[0];
         const closingSection = document.querySelector('[data-layout-map-closing]');
         const closingImg = document.querySelector('[data-layout-map-closing-image]');
 
         if (closingImg) {
-            if (exteriorImages.length > 0) {
-                closingImg.src = exteriorImages[0].url;
-                closingImg.alt = exteriorImages[0].description || 'Closing Image';
+            if (closingImage && closingImage.url) {
+                closingImg.src = closingImage.url;
+                closingImg.alt = closingImage.description || 'Closing Image';
                 closingImg.classList.remove('empty-image-placeholder');
             } else if (typeof ImageHelpers !== 'undefined') {
                 closingImg.src = ImageHelpers.EMPTY_IMAGE_WITH_ICON;

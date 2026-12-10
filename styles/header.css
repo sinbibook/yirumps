@@ -30,7 +30,6 @@ html.menu-open {
 }
 
 
-
 .top-header.menu-open .logo-text {
     color: white;
 }
@@ -754,78 +753,6 @@ body .header-opened.expanded {
     }
 }
 
-/* Mobile Fixed Buttons Container */
-.mobile-fixed-buttons {
-    display: none;
-    position: fixed;
-    bottom: 30px;
-    right: 20px;
-    z-index: 9999;
-    flex-direction: column;
-    gap: 15px;
-}
-
-/* Mobile Circular Buttons */
-.mobile-circular-reservation-btn,
-.mobile-circular-ybs-btn {
-    width: 65px;
-    height: 65px;
-    position: relative;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-}
-
-.mobile-circular-ybs-btn {
-    display: none; /* 기본 숨김 - ybsId 있을 때만 JS로 표시 */
-}
-
-.mobile-circular-reservation-btn .rotating-text,
-.mobile-circular-ybs-btn .rotating-text {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    animation: rotate 10s linear infinite;
-}
-
-.mobile-circular-reservation-btn text,
-.mobile-circular-ybs-btn text {
-    fill: white;
-    font-size: 7px;
-    font-weight: 500;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-}
-
-.mobile-circular-reservation-btn .btn-center,
-.mobile-circular-ybs-btn .btn-center {
-    position: absolute;
-    width: 42px;
-    height: 42px;
-    background: var(--color-secondary, #658399);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--color-secondary, #658399);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    transition: all 0.3s ease;
-}
-
-.mobile-circular-reservation-btn .btn-center svg {
-    width: 20px;
-    height: 20px;
-}
-
-.mobile-circular-reservation-btn:hover,
-.mobile-circular-ybs-btn:hover {
-    transform: scale(1.05);
-}
 
 /* Hide desktop buttons on mobile */
 .desktop-only {
@@ -838,9 +765,6 @@ body .header-opened.expanded {
         display: none !important;
     }
 
-    .mobile-fixed-buttons {
-        display: flex !important;
-    }
 
     /* Hide original mobile buttons in header */
     .header-buttons .circular-reservation-btn,
@@ -849,52 +773,4 @@ body .header-opened.expanded {
     }
 
 
-    /* 모바일에서 rotating text 숨기기 */
-    .mobile-circular-reservation-btn .rotating-text,
-    .mobile-circular-ybs-btn .rotating-text {
-        display: none !important;
-    }
-
-    /* 모바일 버튼 크기 조정 */
-    .mobile-circular-reservation-btn,
-    .mobile-circular-ybs-btn {
-        width: 55px;
-        height: 55px;
-        background: var(--color-secondary, #658399);
-        border: 2px solid white;
-    }
-
-    .mobile-circular-reservation-btn .btn-center,
-    .mobile-circular-ybs-btn .btn-center {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        background: transparent;
-        border: none;
-    }
-
-    .mobile-circular-reservation-btn .btn-center svg {
-        width: 24px;
-        height: 24px;
-    }
-
-    .mobile-circular-ybs-btn .btn-center {
-        font-size: 16px;
-        font-weight: 700;
-    }
-}
-
-@media (max-width: 480px) {
-    .mobile-fixed-buttons {
-        display: flex !important;
-        bottom: 20px;
-        right: 15px;
-    }
-
-    /* 480px 이하에서도 동일한 스타일 적용 */
-    .mobile-circular-reservation-btn,
-    .mobile-circular-ybs-btn {
-        width: 55px;
-        height: 55px;
-    }
 }

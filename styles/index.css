@@ -1468,3 +1468,30 @@
         height: 400px;
     }
 }
+
+/* 태블릿 · 모바일 숙소 영문명 크기 (common.css 의 히어로 영문명과 같은 기준)
+   긴 영문명도 2줄에 들어가도록 화면 폭에 비례해 줄인다. 기존 크기보다 커지지는 않는다. */
+@media (max-width: 1024px) {
+    .property-name-en {
+        font-size: min(5.2vw, 48px);
+    }
+
+    .gallery-section-title {
+        font-size: min(5.2vw, 42px);
+    }
+}
+
+@media (max-width: 768px) {
+    .property-name-en {
+        font-size: min(5.2vw, 32px);
+    }
+
+    /* 최하단 세로 영문명: 길면 섹션 밖으로 잘리지 않고 2열로 넘어가도록 높이를 묶는다 */
+    .closing-content {
+        height: 85%;
+    }
+
+    .closing-vertical-text {
+        max-height: 100%;
+    }
+}
